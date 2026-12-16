@@ -328,6 +328,9 @@ const $ = n => '$' + n.toFixed(2).replace('.', ',');
 const COL = ['Arena', 'Salvia', 'Terracota', 'Gris'];
 const DES = ['Liso', 'Floral', 'Geométrico'];
 
+const FALLBACK='https://images.unsplash.com/photo-1616627561839-074385245ff6?auto=format&fit=crop&w=900&q=80';
+const bgi=u=>`url('${u}'), url('${FALLBACK}')`;
+
 const P = {
   duvet: {
     n: 'Duvet personalizado',
@@ -368,7 +371,7 @@ const P = {
     imgs: [
       'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=900&q=80',
       'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=900&q=80',
-      'https://images.unsplash.com/photo-1580301762395-21ce84d00bc6?auto=format&fit=crop&w=900&q=80'
+      'https://unsplash.com/photos/GpBtG5aFHB0/download?force=true&w=900'
     ]
   },
   cobija: {
@@ -380,7 +383,7 @@ const P = {
     desc: 'Pieza ligera de tacto aterciopelado, ideal como primera compra, complemento de cama o regalo personalizado. Aplica cupón BIENVENIDA.',
     care: 'Tejido térmico ligero de secado rápido. Resistente al uso diario sin formación de motas.',
     imgs: [
-      'https://images.unsplash.com/photo-1580301762395-21ce84d00bc6?auto=format&fit=crop&w=900&q=80',
+      'https://unsplash.com/photos/MPFldAPA2PM/download?force=true&w=900',
       'https://images.unsplash.com/photo-1616627561839-074385245ff6?auto=format&fit=crop&w=900&q=80',
       'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=900&q=80'
     ]
@@ -613,7 +616,7 @@ function card(p) {
   const d = P[p];
   return `
     <article class="p-card">
-      <button class="ph" style="background-image:url('${d.imgs[0]}')" data-a="pdp" data-p="${p}" aria-label="Ver ${d.n}">
+      <button class="ph" style="background-image:${bgi(d.imgs[0])}" data-a="pdp" data-p="${p}" aria-label="Ver ${d.n}">
         <span class="ph-badge">${d.tag}</span>
       </button>
       <div style="padding-top:12px">
@@ -789,11 +792,11 @@ const V = {
         <div class="g" style="margin-bottom:16px">Inicio / Para tu cama / ${p.n}</div>
         <div class="two">
           <div>
-            <div class="ph gal" style="background-image:url('${p.imgs[S.imgIdx]}')">
+            <div class="ph gal" style="background-image:${bgi(p.imgs[S.imgIdx])}">
               <span class="ph-badge">${p.tag}</span>
             </div>
             <div class="thumbs">
-              ${p.imgs.map((u, idx) => `<div class="thumb${S.imgIdx == idx ? ' on' : ''}" style="background-image:url('${u}')" data-a="img" data-i="${idx}" title="Vista ${idx + 1}"></div>`).join('')}
+              ${p.imgs.map((u, idx) => `<div class="thumb${S.imgIdx == idx ? ' on' : ''}" style="background-image:${bgi(u)}" data-a="img" data-i="${idx}" title="Vista ${idx + 1}"></div>`).join('')}
             </div>
 
             <div class="c" style="margin-top:16px">
